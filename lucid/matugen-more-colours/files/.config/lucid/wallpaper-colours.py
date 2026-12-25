@@ -14,7 +14,18 @@ each sector with enough pixels is a candidate, plus a few neutral tones from a
 quantized pass. candidates too close to matugen's own source colours or to one
 another are dropped.
 
+it can also turn a colour around the hue wheel, so a picture that is nearly
+one hue still offers a varied set of palettes:
+
+    wallpaper-colours.py --moods=N --base=#rrggbb
+
+prints N-1 colours at even hue steps around the base (30 degrees apart for N
+12), starting one step after it; the base itself is left out. a grey base has
+no hue of its own, so the turn starts from a neutral blue, and saturation is
+raised to at least 0.5 so the results are visibly different accents.
+
 usage: wallpaper-colours.py <image> [exclude-hex...] [--max=N]
+       wallpaper-colours.py --moods=N [--base=#rrggbb]
 
 prints a compact JSON array of lowercase #rrggbb strings on stdout, most
 prominent first. only the picture is read; nothing else is touched.
@@ -125,20 +136,50 @@ def pick(path, excludes, limit):
     return ["#%02x%02x%02x" % rgb for rgb in picked]
 
 
+def moods_for(base, count):
+    """count-1 hue turns of base, evenly spaced, one step after base's own hue."""
+    rgb = parse_hex(base) if base else None
+    if rgb is None or count < 2:
+        return []
+    h, s, v = colorsys.rgb_to_hsv(*(c / 255 for c in rgb))
+    if s < 0.15:
+        # a grey has no hue to turn: start from a neutral blue
+        h = 0.58
+    s = max(s, 0.5)
+    v = min(max(v, 0.55), 0.8)
+    out = []
+    for step in range(1, count):
+        r, g, b = colorsys.hsv_to_rgb((h + step / count) % 1.0, s, v)
+        out.append("#%02x%02x%02x" % (round(r * 255), round(g * 255), round(b * 255)))
+    return out
+
+
 def main(argv):
     global MAX
     excludes = []
     image = None
+    moods = 0
+    base = ""
     for arg in argv:
         if arg.startswith("--max="):
             try:
                 MAX = max(0, min(32, int(arg.split("=", 1)[1])))
             except ValueError:
                 pass
+        elif arg.startswith("--moods="):
+            try:
+                moods = max(2, min(36, int(arg.split("=", 1)[1])))
+            except ValueError:
+                pass
+        elif arg.startswith("--base="):
+            base = arg.split("=", 1)[1]
         elif image is None:
             image = arg
         else:
             excludes.append(arg)
+    if moods:
+        print(json.dumps(moods_for(base, moods)))
+        return 0
     if image is None:
         print(__doc__.strip(), file=sys.stderr)
         return 2

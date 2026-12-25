@@ -7,8 +7,9 @@ import qs.lucidui
 // the colours the wallpaper offers as a starting point, each shown as the
 // accent it would give with the current style and contrast (and the colour it
 // came from, as a dot). the first four are matugen's own source colours; past
-// them wallpaper-colours.sh reads further ones from the picture. picking one
-// is the page's to apply
+// them wallpaper-colours.sh reads further ones from the picture, and after
+// those turns the main colour around the hue wheel (kind "mood", labelled
+// +30° and so on). picking one is the page's to apply
 Column {
     id: colours
 
@@ -18,9 +19,16 @@ Column {
     property bool active: true
     property var candidates: []
     property bool loading: false
-    readonly property var ordinals: ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th", "10th", "11th", "12th"]
 
     signal chosen(int index, string hex)
+
+    function ordinal(n) {
+        var tens = n % 100;
+        if (tens >= 11 && tens <= 13)
+            return n + "th";
+
+        return n + (["th", "st", "nd", "rd"][n % 10] || "th");
+    }
 
     function refresh() {
         // only Matugen starts from these, so there is nothing to read for the rest
@@ -138,7 +146,7 @@ Column {
                 Text {
                     width: Theme.dp(72)
                     horizontalAlignment: Text.AlignHCenter
-                    text: colours.ordinals[cand.modelData.index] || ""
+                    text: cand.modelData.kind === "mood" ? "+" + cand.modelData.shift + "°" : colours.ordinal(cand.modelData.index + 1)
                     color: cand.selected ? Theme.text : Theme.subtext
                     font.family: Theme.fontFamily
                     font.pixelSize: Theme.fontLabel

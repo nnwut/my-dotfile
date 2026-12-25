@@ -206,7 +206,7 @@ Column {
 
         SettingRow {
             title: I18n.tr("Colour from the wallpaper")
-            description: I18n.tr("The colours Matugen finds in the wallpaper, most dominant first, each shown as the accent it gives. The pick holds for this wallpaper; another one starts from its most dominant.")
+            description: I18n.tr("The colours Matugen finds in the wallpaper, most dominant first, then further colours read from the picture and hue turns of its main colour (marked +30° and so on), each shown as the accent it gives. The pick holds for this wallpaper; another one starts from its most dominant.")
             enabled: page.currentTheme === "matugen"
             disabledReason: I18n.tr("Only for Matugen, which builds the palette from the wallpaper.")
             showDivider: false

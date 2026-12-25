@@ -7,4 +7,4 @@ just drop my dotfile
 - [Lappland](wallpapers/lappland/) — 11 wallpaper 16:9 (Arknights)
 
 ## Lucid
-- [Matugen: lebih banyak pilihan warna wallpaper](lucid/matugen-more-colours/) — swatch warna wallpaper sampai 12 + style Smart untuk desktop Lucid (Hyprland + Quickshell)
+- [Matugen: lebih banyak pilihan warna wallpaper](lucid/matugen-more-colours/) — puluhan swatch warna (ekstraksi gambar + putaran hue) + style Smart untuk desktop Lucid (Hyprland + Quickshell)
