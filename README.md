@@ -5,3 +5,6 @@ just drop my dotfile
 - [Mizuki Akiyama](wallpapers/mizuki-akiyama/) — 9 wallpaper 16:9 (Project Sekai)
 - [Rei Ayanami](wallpapers/rei-ayanami/) — 10 wallpaper 16:9 (Neon Genesis Evangelion)
 - [Lappland](wallpapers/lappland/) — 11 wallpaper 16:9 (Arknights)
+
+## Lucid
+- [Matugen: lebih banyak pilihan warna wallpaper](lucid/matugen-more-colours/) — swatch warna wallpaper sampai 12 + style Smart untuk desktop Lucid (Hyprland + Quickshell)
